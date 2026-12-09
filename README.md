@@ -66,6 +66,22 @@ Exemples de requêtes :
 | `GET /conversion/km-miles/{km}` | `/conversion/km-miles/10` | `{"km": 10.0, "miles": 6.21371}` |
 | `GET /conversion/euros-devise/{montant}/{devise}` | `/conversion/euros-devise/100/USD` | `{"montant": 100.0, "devise": "USD", "resultat": 108.0}` |
 
+### Traitement par lot (`POST /lot`)
+
+Permet d'appliquer une opération à une liste de valeurs en un seul appel (format de réponse commun `{"resultat": ..., "erreur": null, "version": "1.1.0"}`). Une valeur invalide produit son propre message d'erreur sans faire échouer le reste du lot ; une opération inconnue renvoie une erreur **400**.
+
+Opérations disponibles :
+- **math** : `factorielle`, `est-premier`
+- **texte** : `inverser`, `palindrome`, `voyelles`
+- **conversion** : `celsius-fahrenheit`, `km-miles`
+- **validation** : `email-valide`, `mdp-robuste`, `code-postal`
+
+Exemple :
+```json
+POST /lot
+{"operation": "factorielle", "valeurs": [3, 5, -1]}
+```
+
 Une entrée invalide (par exemple vide) renvoie une erreur **400** avec un message explicatif.
 La documentation interactive complète est disponible sur `/docs`.
 
