@@ -1,9 +1,9 @@
 import pytest
 from fastapi.testclient import TestClient
 from app.main import app
+from app.outils.validation import code_postal, email_valide, mdp_robuste
 
 client = TestClient(app)
-from app.outils.validation import email_valide, mdp_robuste, code_postal
 
 
 def test_email_valide_normal():
@@ -55,3 +55,30 @@ def test_code_postal_lettres():
 def test_code_postal_erreur_vide():
     with pytest.raises(ValueError):
         code_postal("")
+
+
+def test_route_sante():
+    r = client.get("/sante")
+    assert r.status_code == 200
+    assert r.json() == {"statut": "ok"}
+
+
+def test_route_email_valide():
+    r = client.get("/validation/email-valide", params={"email": "lea@mail.fr"})
+    assert r.status_code == 200
+    assert r.json() == {"email": "lea@mail.fr", "valide": True}
+    assert client.get("/validation/email-valide", params={"email": ""}).status_code == 400
+
+
+def test_route_mdp_robuste():
+    r = client.get("/validation/mdp-robuste", params={"mdp": "Abcdef1!"})
+    assert r.status_code == 200
+    assert r.json() == {"valide": True}
+    assert client.get("/validation/mdp-robuste", params={"mdp": ""}).status_code == 400
+
+
+def test_route_code_postal():
+    r = client.get("/validation/code-postal", params={"cp": "94000"})
+    assert r.status_code == 200
+    assert r.json() == {"code_postal": "94000", "valide": True}
+    assert client.get("/validation/code-postal", params={"cp": ""}).status_code == 400

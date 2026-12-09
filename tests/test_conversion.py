@@ -54,21 +54,33 @@ def test_euros_devise_devise_inconnue():
 
 # --- routes ---
 def test_route_celsius_fahrenheit():
-    r = client.get("/conversion/celsius_fahrenheit/100")
+    r = client.get("/conversion/celsius-fahrenheit/100")
     assert r.status_code == 200
     assert r.json()["fahrenheit"] == 212
 
 
 def test_route_celsius_fahrenheit_invalide():
-    r = client.get("/conversion/celsius_fahrenheit/-300")
+    r = client.get("/conversion/celsius-fahrenheit/-300")
     assert r.status_code == 400
+
+
+def test_route_km_miles():
+    r = client.get("/conversion/km-miles/10")
+    assert r.status_code == 200
+    assert r.json()["miles"] == pytest.approx(6.21371)
 
 
 def test_route_km_miles_invalide():
-    r = client.get("/conversion/km_miles/-1")
+    r = client.get("/conversion/km-miles/-1")
     assert r.status_code == 400
 
 
+def test_route_euros_devise():
+    r = client.get("/conversion/euros-devise/100/usd")
+    assert r.status_code == 200
+    assert r.json() == {"montant": 100.0, "devise": "USD", "resultat": pytest.approx(108.0)}
+
+
 def test_route_euros_devise_inconnue():
-    r = client.get("/conversion/euros_devise/100/XXX")
+    r = client.get("/conversion/euros-devise/100/XXX")
     assert r.status_code == 400

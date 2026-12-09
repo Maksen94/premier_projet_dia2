@@ -1,7 +1,7 @@
 # app/main.py
 from fastapi import FastAPI, HTTPException
 
-from app.math import est_premier, factorielle, pgcd
+from app.outils.math import est_premier, factorielle, pgcd
 from app.outils.conversion import celsius_fahrenheit, euros_devise, km_miles
 from app.outils.texte import compter_voyelles, est_palindrome, inverser
 from app.outils.validation import code_postal, email_valide, mdp_robuste
@@ -41,7 +41,7 @@ def route_voyelles(texte: str):
 
 
 # --- ROUTES VALIDATION ---
-@app.get("/email-valide")
+@app.get("/validation/email-valide")
 def route_email_valide(email: str):
     try:
         return {"email": email, "valide": email_valide(email)}
@@ -49,7 +49,7 @@ def route_email_valide(email: str):
         raise HTTPException(400, detail=str(e))
 
 
-@app.get("/mdp-robuste")
+@app.get("/validation/mdp-robuste")
 def route_mdp_robuste(mdp: str):
     try:
         return {"valide": mdp_robuste(mdp)}
@@ -57,7 +57,7 @@ def route_mdp_robuste(mdp: str):
         raise HTTPException(400, detail=str(e))
 
 
-@app.get("/code-postal")
+@app.get("/validation/code-postal")
 def route_code_postal(cp: str):
     try:
         return {"code_postal": cp, "valide": code_postal(cp)}
@@ -74,7 +74,7 @@ def route_factorielle(n: int):
         raise HTTPException(400, detail=str(e))
 
 
-@app.get("/math/est_premier/{n}")
+@app.get("/math/est-premier/{n}")
 def route_est_premier(n: int):
     try:
         return {"n": n, "resultat": est_premier(n)}
@@ -91,7 +91,7 @@ def route_pgcd(a: int, b: int):
 
 
 # --- ROUTES CONVERSION ---
-@app.get("/conversion/celsius_fahrenheit/{celsius}")
+@app.get("/conversion/celsius-fahrenheit/{celsius}")
 def route_celsius_fahrenheit(celsius: float):
     try:
         return {"celsius": celsius, "fahrenheit": celsius_fahrenheit(celsius)}
@@ -99,7 +99,7 @@ def route_celsius_fahrenheit(celsius: float):
         raise HTTPException(400, detail=str(e))
 
 
-@app.get("/conversion/km_miles/{km}")
+@app.get("/conversion/km-miles/{km}")
 def route_km_miles(km: float):
     try:
         return {"km": km, "miles": km_miles(km)}
@@ -107,7 +107,7 @@ def route_km_miles(km: float):
         raise HTTPException(400, detail=str(e))
 
 
-@app.get("/conversion/euros_devise/{montant}/{devise}")
+@app.get("/conversion/euros-devise/{montant}/{devise}")
 def route_euros_devise(montant: float, devise: str):
     try:
         return {

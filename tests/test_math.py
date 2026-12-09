@@ -2,7 +2,7 @@
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.math import est_premier, factorielle, pgcd
+from app.outils.math import est_premier, factorielle, pgcd
 
 client = TestClient(app)
 
@@ -44,10 +44,10 @@ def test_est_premier_erreur():
 
 
 def test_route_est_premier():
-    r = client.get("/math/est_premier/13")
+    r = client.get("/math/est-premier/13")
     assert r.status_code == 200
     assert r.json()["resultat"] is True
-    assert client.get("/math/est_premier/-3").status_code == 400
+    assert client.get("/math/est-premier/-3").status_code == 400
 
 
 def test_pgcd_normal():
