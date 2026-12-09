@@ -26,26 +26,48 @@ L'API est disponible sur http://localhost:8000 et sa documentation interactive s
 
 ### Avec Docker
 
-[À compléter quand le Dockerfile sera fusionné]
+Prérequis : Docker installé sur votre machine.
+
+Construire l'image et lancer le conteneur en local :
 
 ```bash
 docker build -t mini-api .
 docker run -p 8000:8000 mini-api
 ```
 
+Le conteneur exécute l'API avec un utilisateur non-root (`appuser`) sur le port `8000`. L'API est ensuite accessible sur http://localhost:8000 (et `/docs` pour Swagger UI).
+
+Une image Docker est également construite et publiée automatiquement sur GitHub Container Registry (`ghcr.io/maksen94/premier_projet_dia2`) à chaque création d'un tag `v*` via le workflow [deploy.yml](.github/workflows/deploy.yml) :
+
+```bash
+docker pull ghcr.io/maksen94/premier_projet_dia2:latest
+docker run -p 8000:8000 ghcr.io/maksen94/premier_projet_dia2:latest
+```
+
 ## Utilisation
+
+Toutes les routes de l'API suivent la convention **kebab-case** avec préfixe de module (`/<module>/<action-en-kebab-case>`), à l'exception de la route commune `/sante`.
 
 Exemples de requêtes :
 
 | Route | Exemple | Réponse |
 |---|---|---|
-| `GET /sante` | `/sante` | état de l'API |
-| `GET /email-valide` | `/email-valide?email=lea@mail.fr` | `{"email": "lea@mail.fr", "valide": true}` |
-| `GET /mdp-robuste` | `/mdp-robuste?mdp=Abcdef1!` | `{"valide": true}` |
-| `GET /code-postal` | `/code-postal?cp=94000` | `{"code_postal": "94000", "valide": true}` |
+| `GET /sante` | `/sante` | `{"statut": "ok"}` |
+| `GET /validation/email-valide` | `/validation/email-valide?email=lea@mail.fr` | `{"email": "lea@mail.fr", "valide": true}` |
+| `GET /validation/mdp-robuste` | `/validation/mdp-robuste?mdp=Abcdef1!` | `{"valide": true}` |
+| `GET /validation/code-postal` | `/validation/code-postal?cp=94000` | `{"code_postal": "94000", "valide": true}` |
+| `GET /texte/inverser/{chaine}` | `/texte/inverser/bonjour` | `{"chaine": "bonjour", "resultat": "ruojnob"}` |
+| `GET /texte/palindrome/{texte}` | `/texte/palindrome/kayak` | `{"texte": "kayak", "est_palindrome": true}` |
+| `GET /texte/voyelles/{texte}` | `/texte/voyelles/bonjour` | `{"texte": "bonjour", "nombre_voyelles": 3}` |
+| `GET /math/factorielle/{n}` | `/math/factorielle/5` | `{"n": 5, "resultat": 120}` |
+| `GET /math/est-premier/{n}` | `/math/est-premier/13` | `{"n": 13, "resultat": true}` |
+| `GET /math/pgcd/{a}/{b}` | `/math/pgcd/48/18` | `{"a": 48, "b": 18, "resultat": 6}` |
+| `GET /conversion/celsius-fahrenheit/{celsius}` | `/conversion/celsius-fahrenheit/100` | `{"celsius": 100.0, "fahrenheit": 212.0}` |
+| `GET /conversion/km-miles/{km}` | `/conversion/km-miles/10` | `{"km": 10.0, "miles": 6.21371}` |
+| `GET /conversion/euros-devise/{montant}/{devise}` | `/conversion/euros-devise/100/USD` | `{"montant": 100.0, "devise": "USD", "resultat": 108.0}` |
 
 Une entrée invalide (par exemple vide) renvoie une erreur **400** avec un message explicatif.
-Les routes des modules math, texte et conversion sont listées sur `/docs`.
+La documentation interactive complète est disponible sur `/docs`.
 
 ## Tests
 
@@ -70,9 +92,11 @@ Personne ne pousse directement sur `main`.
 ## Structure du projet
 
 ```
-app/            code de l'API (main.py, erreurs.py, math.py, outils/)
+app/            code de l'API (main.py, erreurs.py, outils/ avec conversion.py, math.py, texte.py, validation.py)
 tests/          tests automatisés
-.github/        workflows CI/CD
+.github/        workflows CI/CD et modèle de pull request
+Dockerfile      image Docker de l'API
+LICENSE         licence MIT
 requirements.txt
 ruff.toml
 ```
@@ -88,4 +112,4 @@ ruff.toml
 
 ## Licence
 
-[À compléter quand le fichier LICENSE sera ajouté, par exemple MIT]
+Ce projet est distribué sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
