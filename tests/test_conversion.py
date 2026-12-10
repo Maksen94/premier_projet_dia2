@@ -132,3 +132,31 @@ def test_route_kg_livres():
 
 def test_route_kg_livres_invalide():
     assert client.get("/conversion/kg-livres/-1").status_code == 400
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "/conversion/celsius-fahrenheit/{}",
+        "/conversion/km-miles/{}",
+        "/conversion/kg-livres/{}",
+        "/conversion/euros-devise/{}/USD",
+    ],
+)
+@pytest.mark.parametrize("valeur", ["nan", "inf"])
+def test_route_conversion_valeur_non_finie(url, valeur):
+    r = client.get(url.format(valeur))
+    assert r.status_code == 400
+    assert r.json()["erreur"] == "la valeur doit être un nombre fini"
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "/conversion/celsius-fahrenheit/1e308",
+        "/conversion/kg-livres/1e308",
+        "/conversion/euros-devise/1e308/JPY",
+    ],
+)
+def test_route_conversion_depassement(url):
+    assert client.get(url).status_code == 400
