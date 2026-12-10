@@ -10,7 +10,7 @@ from app.erreurs import API_VERSION, installer_gestion_erreurs, reponse
 from app.outils.math import est_premier, factorielle, pgcd
 from app.outils.conversion import celsius_fahrenheit, euros_devise, km_miles
 from app.outils.texte import compter_voyelles, est_palindrome, inverser
-from app.outils.validation import code_postal, email_valide, mdp_robuste
+from app.outils.validation import code_postal, email_valide, mdp_robuste, telephone_valide
 
 app = FastAPI(title="Mini API", version=API_VERSION)
 installer_gestion_erreurs(app)
@@ -116,6 +116,14 @@ def route_mdp_robuste(mdp: str):
 def route_code_postal(cp: str):
     try:
         return reponse(code_postal(cp))
+    except ValueError as e:
+        raise HTTPException(400, detail=str(e))
+
+
+@app.get("/validation/telephone-valide")
+def route_telephone_valide(numero: str):
+    try:
+        return reponse(telephone_valide(numero))
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
 

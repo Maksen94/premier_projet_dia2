@@ -58,6 +58,7 @@ Exemples de requêtes :
 | `GET /validation/email-valide` | `/validation/email-valide?email=lea@mail.fr` | `{"resultat": true, "erreur": null, "version": "1.1.0"}` |
 | `GET /validation/mdp-robuste` | `/validation/mdp-robuste?mdp=Abcdef1!` | `{"resultat": true, "erreur": null, "version": "1.1.0"}` |
 | `GET /validation/code-postal` | `/validation/code-postal?cp=94000` | `{"resultat": true, "erreur": null, "version": "1.1.0"}` |
+| `GET /validation/telephone-valide` | `/validation/telephone-valide?numero=0612345678` | `{"resultat": true, "erreur": null, "version": "1.1.0"}` |
 | `GET /texte/inverser/{chaine}` | `/texte/inverser/bonjour` | `{"resultat": "ruojnob", "erreur": null, "version": "1.1.0"}` |
 | `GET /texte/palindrome/{texte}` | `/texte/palindrome/kayak` | `{"resultat": true, "erreur": null, "version": "1.1.0"}` |
 | `GET /texte/voyelles/{texte}` | `/texte/voyelles/bonjour` | `{"resultat": 3, "erreur": null, "version": "1.1.0"}` |
