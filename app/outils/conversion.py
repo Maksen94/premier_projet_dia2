@@ -26,3 +26,9 @@ def euros_devise(montant: float, devise: str) -> float:
     if devise not in TAUX_EUR:
         raise ValueError(f"devise non supportée : {devise}")
     return montant * TAUX_EUR[devise]
+
+
+def kg_livres(kg: float) -> float:
+    if kg < 0:
+        raise ValueError("la masse ne peut pas être négative")
+    return kg * 2.20462

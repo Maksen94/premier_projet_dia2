@@ -62,11 +62,14 @@ Exemples de requêtes :
 | `GET /texte/inverser/{chaine}` | `/texte/inverser/bonjour` | `{"resultat": "ruojnob", "erreur": null, "version": "1.1.0"}` |
 | `GET /texte/palindrome/{texte}` | `/texte/palindrome/kayak` | `{"resultat": true, "erreur": null, "version": "1.1.0"}` |
 | `GET /texte/voyelles/{texte}` | `/texte/voyelles/bonjour` | `{"resultat": 3, "erreur": null, "version": "1.1.0"}` |
+| `GET /texte/compter-mots/{texte}` | `/texte/compter-mots/bonjour%20le%20monde` | `{"resultat": 3, "erreur": null, "version": "1.1.0"}` |
 | `GET /math/factorielle/{n}` | `/math/factorielle/5` | `{"resultat": 120, "erreur": null, "version": "1.1.0"}` |
 | `GET /math/est-premier/{n}` | `/math/est-premier/13` | `{"resultat": true, "erreur": null, "version": "1.1.0"}` |
 | `GET /math/pgcd/{a}/{b}` | `/math/pgcd/48/18` | `{"resultat": 6, "erreur": null, "version": "1.1.0"}` |
+| `GET /math/ppcm/{a}/{b}` | `/math/ppcm/4/6` | `{"resultat": 12, "erreur": null, "version": "1.1.0"}` |
 | `GET /conversion/celsius-fahrenheit/{celsius}` | `/conversion/celsius-fahrenheit/100` | `{"resultat": 212.0, "erreur": null, "version": "1.1.0"}` |
 | `GET /conversion/km-miles/{km}` | `/conversion/km-miles/10` | `{"resultat": 6.21371, "erreur": null, "version": "1.1.0"}` |
+| `GET /conversion/kg-livres/{kg}` | `/conversion/kg-livres/10` | `{"resultat": 22.0462, "erreur": null, "version": "1.1.0"}` |
 | `GET /conversion/euros-devise/{montant}/{devise}` | `/conversion/euros-devise/100/USD` | `{"resultat": 108.0, "erreur": null, "version": "1.1.0"}` |
 
 ### Traitement par lot (`POST /lot`)

@@ -31,3 +31,10 @@ def pgcd(a: int, b: int) -> int:
         a, b = b, a % b
     return a
 
+
+def ppcm(a: int, b: int) -> int:
+    if a < 0 or b < 0:
+        raise ValueError("a et b doivent être positifs ou nuls")
+    if a == 0 or b == 0:
+        return 0
+    return a // pgcd(a, b) * b

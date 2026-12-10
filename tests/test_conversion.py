@@ -2,7 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.outils.conversion import celsius_fahrenheit, km_miles, euros_devise
+from app.outils.conversion import celsius_fahrenheit, km_miles, euros_devise, kg_livres
 
 client = TestClient(app)
 
@@ -108,3 +108,27 @@ def test_format_erreurs_automatiques(url, code):
     assert r.json()["resultat"] is None
     assert r.json()["erreur"]
     assert r.json()["version"] == "1.1.0"
+
+
+# --- kg_livres ---
+def test_kg_livres_normal():
+    assert kg_livres(10) == pytest.approx(22.0462)
+
+
+def test_kg_livres_zero():
+    assert kg_livres(0) == 0
+
+
+def test_kg_livres_negatif():
+    with pytest.raises(ValueError):
+        kg_livres(-1)
+
+
+def test_route_kg_livres():
+    r = client.get("/conversion/kg-livres/10")
+    assert r.status_code == 200
+    assert r.json()["resultat"] == pytest.approx(22.0462)
+
+
+def test_route_kg_livres_invalide():
+    assert client.get("/conversion/kg-livres/-1").status_code == 400
