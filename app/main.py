@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from app.erreurs import API_VERSION, installer_gestion_erreurs, reponse
-from app.outils.math import est_premier, factorielle, pgcd
+from app.outils.math import est_premier, factorielle, pgcd, ppcm
 from app.outils.conversion import celsius_fahrenheit, euros_devise, kg_livres, km_miles
 from app.outils.texte import compter_mots, compter_voyelles, est_palindrome, inverser
 from app.outils.validation import code_postal, email_valide, mdp_robuste
@@ -149,6 +149,14 @@ def route_est_premier(n: int):
 def route_pgcd(a: int, b: int):
     try:
         return reponse(pgcd(a, b))
+    except ValueError as e:
+        raise HTTPException(400, detail=str(e))
+
+
+@app.get("/math/ppcm/{a}/{b}")
+def route_ppcm(a: int, b: int):
+    try:
+        return reponse(ppcm(a, b))
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
 
