@@ -39,3 +39,20 @@ def test_voyelles_limite():
     reponse = client.get("/texte/voyelles/xyz")
     assert reponse.status_code == 200
     assert reponse.json()["resultat"] == 1
+
+
+# --- TESTS POUR COMPTER_MOTS ---
+def test_compter_mots_normal():
+    r = client.get("/texte/compter-mots/bonjour le monde")
+    assert r.status_code == 200
+    assert r.json()["resultat"] == 3
+
+
+def test_compter_mots_espaces_multiples():
+    r = client.get("/texte/compter-mots/  un   deux  ")
+    assert r.json()["resultat"] == 2
+
+
+def test_compter_mots_vide():
+    r = client.get("/texte/compter-mots/   ")
+    assert r.status_code == 400
