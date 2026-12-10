@@ -26,3 +26,10 @@ def code_postal(cp: str) -> bool:
     if not isinstance(cp, str) or not cp.strip():
         raise ValueError("le code postal ne doit pas être vide")
     return bool(re.fullmatch(r"\d{5}", cp))
+
+
+def telephone_valide(numero: str) -> bool:
+    if not isinstance(numero, str) or not numero.strip():
+        raise ValueError("le numéro de téléphone ne doit pas être vide")
+    nettoye = re.sub(r"[ .-]", "", numero)
+    return bool(re.fullmatch(r"0[1-9][0-9]{8}", nettoye))

@@ -1,7 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 from app.main import app
-from app.outils.validation import code_postal, email_valide, mdp_robuste
+from app.outils.validation import code_postal, email_valide, mdp_robuste, telephone_valide
 
 client = TestClient(app)
 
@@ -82,3 +82,23 @@ def test_route_code_postal():
     assert r.status_code == 200
     assert r.json() == {"resultat": True, "erreur": None, "version": "1.1.0"}
     assert client.get("/validation/code-postal", params={"cp": ""}).status_code == 400
+
+
+def test_telephone_valide_normal():
+    assert telephone_valide("06 12 34 56 78") is True
+
+
+def test_telephone_valide_trop_court():
+    assert telephone_valide("061234567") is False
+
+
+def test_telephone_valide_vide():
+    with pytest.raises(ValueError):
+        telephone_valide("  ")
+
+
+def test_route_telephone_valide():
+    r = client.get("/validation/telephone-valide", params={"numero": "06.12.34.56.78"})
+    assert r.json()["resultat"] is True
+    r = client.get("/validation/telephone-valide", params={"numero": " "})
+    assert r.status_code == 400
