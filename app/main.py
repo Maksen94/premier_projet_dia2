@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 from app.erreurs import API_VERSION, installer_gestion_erreurs, reponse
 from app.outils.math import est_premier, factorielle, pgcd, ppcm
-from app.outils.conversion import celsius_fahrenheit, euros_devise, km_miles
+from app.outils.conversion import celsius_fahrenheit, euros_devise, kg_livres, km_miles
 from app.outils.texte import compter_voyelles, est_palindrome, inverser
 from app.outils.validation import code_postal, email_valide, mdp_robuste
 
@@ -166,6 +166,14 @@ def route_celsius_fahrenheit(celsius: float):
 def route_km_miles(km: float):
     try:
         return reponse(km_miles(km))
+    except ValueError as e:
+        raise HTTPException(400, detail=str(e))
+
+
+@app.get("/conversion/kg-livres/{kg}")
+def route_kg_livres(kg: float):
+    try:
+        return reponse(kg_livres(kg))
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
 

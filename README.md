@@ -67,6 +67,7 @@ Exemples de requêtes :
 | `GET /math/ppcm/{a}/{b}` | `/math/ppcm/4/6` | `{"resultat": 12, "erreur": null, "version": "1.1.0"}` |
 | `GET /conversion/celsius-fahrenheit/{celsius}` | `/conversion/celsius-fahrenheit/100` | `{"resultat": 212.0, "erreur": null, "version": "1.1.0"}` |
 | `GET /conversion/km-miles/{km}` | `/conversion/km-miles/10` | `{"resultat": 6.21371, "erreur": null, "version": "1.1.0"}` |
+| `GET /conversion/kg-livres/{kg}` | `/conversion/kg-livres/10` | `{"resultat": 22.0462, "erreur": null, "version": "1.1.0"}` |
 | `GET /conversion/euros-devise/{montant}/{devise}` | `/conversion/euros-devise/100/USD` | `{"resultat": 108.0, "erreur": null, "version": "1.1.0"}` |
 
 ### Traitement par lot (`POST /lot`)
