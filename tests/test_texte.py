@@ -20,22 +20,22 @@ def test_inverser_limite():
 def test_palindrome_normal():
     reponse = client.get("/texte/palindrome/kayak")
     assert reponse.status_code == 200
-    assert reponse.json()["est_palindrome"] is True
+    assert reponse.json()["resultat"] is True
 
 def test_palindrome_limite():
     reponse = client.get("/texte/palindrome/ressasser")
     assert reponse.status_code == 200
-    assert reponse.json()["est_palindrome"] is True
+    assert reponse.json()["resultat"] is True
 
 
 # --- TESTS POUR VOYELLES ---
 def test_voyelles_normal():
     reponse = client.get("/texte/voyelles/bonjour")
     assert reponse.status_code == 200
-    assert reponse.json()["nombre_voyelles"] == 3
+    assert reponse.json()["resultat"] == 3
 
 def test_voyelles_limite():
     # 'y' est compté comme une voyelle, donc 1 voyelle dans 'xyz'
     reponse = client.get("/texte/voyelles/xyz")
     assert reponse.status_code == 200
-    assert reponse.json()["nombre_voyelles"] == 1
+    assert reponse.json()["resultat"] == 1
