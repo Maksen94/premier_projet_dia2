@@ -74,7 +74,7 @@ def route_sante():
 @app.get("/texte/inverser/{chaine}")
 def route_inverser(chaine: str):
     try:
-        return {"chaine": chaine, "resultat": inverser(chaine)}
+        return reponse(inverser(chaine))
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -82,7 +82,7 @@ def route_inverser(chaine: str):
 @app.get("/texte/palindrome/{texte}")
 def route_palindrome(texte: str):
     try:
-        return {"texte": texte, "est_palindrome": est_palindrome(texte)}
+        return reponse(est_palindrome(texte))
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -90,7 +90,7 @@ def route_palindrome(texte: str):
 @app.get("/texte/voyelles/{texte}")
 def route_voyelles(texte: str):
     try:
-        return {"texte": texte, "nombre_voyelles": compter_voyelles(texte)}
+        return reponse(compter_voyelles(texte))
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -99,7 +99,7 @@ def route_voyelles(texte: str):
 @app.get("/validation/email-valide")
 def route_email_valide(email: str):
     try:
-        return {"email": email, "valide": email_valide(email)}
+        return reponse(email_valide(email))
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
 
@@ -107,7 +107,7 @@ def route_email_valide(email: str):
 @app.get("/validation/mdp-robuste")
 def route_mdp_robuste(mdp: str):
     try:
-        return {"valide": mdp_robuste(mdp)}
+        return reponse(mdp_robuste(mdp))
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
 
@@ -115,7 +115,7 @@ def route_mdp_robuste(mdp: str):
 @app.get("/validation/code-postal")
 def route_code_postal(cp: str):
     try:
-        return {"code_postal": cp, "valide": code_postal(cp)}
+        return reponse(code_postal(cp))
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
 
@@ -124,7 +124,7 @@ def route_code_postal(cp: str):
 @app.get("/math/factorielle/{n}")
 def route_factorielle(n: int):
     try:
-        return {"n": n, "resultat": factorielle(n)}
+        return reponse(factorielle(n))
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
 
@@ -132,7 +132,7 @@ def route_factorielle(n: int):
 @app.get("/math/est-premier/{n}")
 def route_est_premier(n: int):
     try:
-        return {"n": n, "resultat": est_premier(n)}
+        return reponse(est_premier(n))
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
 
@@ -140,7 +140,7 @@ def route_est_premier(n: int):
 @app.get("/math/pgcd/{a}/{b}")
 def route_pgcd(a: int, b: int):
     try:
-        return {"a": a, "b": b, "resultat": pgcd(a, b)}
+        return reponse(pgcd(a, b))
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
 

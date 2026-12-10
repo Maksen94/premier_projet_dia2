@@ -66,19 +66,19 @@ def test_route_sante():
 def test_route_email_valide():
     r = client.get("/validation/email-valide", params={"email": "lea@mail.fr"})
     assert r.status_code == 200
-    assert r.json() == {"email": "lea@mail.fr", "valide": True}
+    assert r.json() == {"resultat": True, "erreur": None, "version": "1.1.0"}
     assert client.get("/validation/email-valide", params={"email": ""}).status_code == 400
 
 
 def test_route_mdp_robuste():
     r = client.get("/validation/mdp-robuste", params={"mdp": "Abcdef1!"})
     assert r.status_code == 200
-    assert r.json() == {"valide": True}
+    assert r.json() == {"resultat": True, "erreur": None, "version": "1.1.0"}
     assert client.get("/validation/mdp-robuste", params={"mdp": ""}).status_code == 400
 
 
 def test_route_code_postal():
     r = client.get("/validation/code-postal", params={"cp": "94000"})
     assert r.status_code == 200
-    assert r.json() == {"code_postal": "94000", "valide": True}
+    assert r.json() == {"resultat": True, "erreur": None, "version": "1.1.0"}
     assert client.get("/validation/code-postal", params={"cp": ""}).status_code == 400

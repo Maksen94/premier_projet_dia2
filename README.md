@@ -48,22 +48,22 @@ docker run -p 8000:8000 ghcr.io/maksen94/premier_projet_dia2:latest
 
 Toutes les routes de l'API suivent la convention **kebab-case** avec préfixe de module (`/<module>/<action-en-kebab-case>`), à l'exception de la route commune `/sante`.
 
-Format de réponse commun : `{"resultat": ..., "erreur": null, "version": "1.1.0"}`. En cas d'erreur, `resultat` vaut `null` et `erreur` contient le message. Les routes texte, math et validation n'ont pas encore été adaptées pour les réponses réussies.
+Format de réponse commun : `{"resultat": ..., "erreur": null, "version": "1.1.0"}`. En cas d'erreur, `resultat` vaut `null` et `erreur` contient le message.
 
 Exemples de requêtes :
 
 | Route | Exemple | Réponse |
 |---|---|---|
 | `GET /sante` | `/sante` | `{"resultat": "ok", "erreur": null, "version": "1.1.0"}` |
-| `GET /validation/email-valide` | `/validation/email-valide?email=lea@mail.fr` | `{"email": "lea@mail.fr", "valide": true}` |
-| `GET /validation/mdp-robuste` | `/validation/mdp-robuste?mdp=Abcdef1!` | `{"valide": true}` |
-| `GET /validation/code-postal` | `/validation/code-postal?cp=94000` | `{"code_postal": "94000", "valide": true}` |
-| `GET /texte/inverser/{chaine}` | `/texte/inverser/bonjour` | `{"chaine": "bonjour", "resultat": "ruojnob"}` |
-| `GET /texte/palindrome/{texte}` | `/texte/palindrome/kayak` | `{"texte": "kayak", "est_palindrome": true}` |
-| `GET /texte/voyelles/{texte}` | `/texte/voyelles/bonjour` | `{"texte": "bonjour", "nombre_voyelles": 3}` |
-| `GET /math/factorielle/{n}` | `/math/factorielle/5` | `{"n": 5, "resultat": 120}` |
-| `GET /math/est-premier/{n}` | `/math/est-premier/13` | `{"n": 13, "resultat": true}` |
-| `GET /math/pgcd/{a}/{b}` | `/math/pgcd/48/18` | `{"a": 48, "b": 18, "resultat": 6}` |
+| `GET /validation/email-valide` | `/validation/email-valide?email=lea@mail.fr` | `{"resultat": true, "erreur": null, "version": "1.1.0"}` |
+| `GET /validation/mdp-robuste` | `/validation/mdp-robuste?mdp=Abcdef1!` | `{"resultat": true, "erreur": null, "version": "1.1.0"}` |
+| `GET /validation/code-postal` | `/validation/code-postal?cp=94000` | `{"resultat": true, "erreur": null, "version": "1.1.0"}` |
+| `GET /texte/inverser/{chaine}` | `/texte/inverser/bonjour` | `{"resultat": "ruojnob", "erreur": null, "version": "1.1.0"}` |
+| `GET /texte/palindrome/{texte}` | `/texte/palindrome/kayak` | `{"resultat": true, "erreur": null, "version": "1.1.0"}` |
+| `GET /texte/voyelles/{texte}` | `/texte/voyelles/bonjour` | `{"resultat": 3, "erreur": null, "version": "1.1.0"}` |
+| `GET /math/factorielle/{n}` | `/math/factorielle/5` | `{"resultat": 120, "erreur": null, "version": "1.1.0"}` |
+| `GET /math/est-premier/{n}` | `/math/est-premier/13` | `{"resultat": true, "erreur": null, "version": "1.1.0"}` |
+| `GET /math/pgcd/{a}/{b}` | `/math/pgcd/48/18` | `{"resultat": 6, "erreur": null, "version": "1.1.0"}` |
 | `GET /conversion/celsius-fahrenheit/{celsius}` | `/conversion/celsius-fahrenheit/100` | `{"resultat": 212.0, "erreur": null, "version": "1.1.0"}` |
 | `GET /conversion/km-miles/{km}` | `/conversion/km-miles/10` | `{"resultat": 6.21371, "erreur": null, "version": "1.1.0"}` |
 | `GET /conversion/euros-devise/{montant}/{devise}` | `/conversion/euros-devise/100/USD` | `{"resultat": 108.0, "erreur": null, "version": "1.1.0"}` |
