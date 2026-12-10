@@ -56,7 +56,7 @@ def test_euros_devise_devise_inconnue():
 def test_route_celsius_fahrenheit():
     r = client.get("/conversion/celsius-fahrenheit/100")
     assert r.status_code == 200
-    assert r.json()["fahrenheit"] == 212
+    assert r.json()["resultat"] == 212
 
 
 def test_route_celsius_fahrenheit_invalide():
@@ -67,7 +67,7 @@ def test_route_celsius_fahrenheit_invalide():
 def test_route_km_miles():
     r = client.get("/conversion/km-miles/10")
     assert r.status_code == 200
-    assert r.json()["miles"] == pytest.approx(6.21371)
+    assert r.json()["resultat"] == pytest.approx(6.21371)
 
 
 def test_route_km_miles_invalide():
@@ -78,9 +78,33 @@ def test_route_km_miles_invalide():
 def test_route_euros_devise():
     r = client.get("/conversion/euros-devise/100/usd")
     assert r.status_code == 200
-    assert r.json() == {"montant": 100.0, "devise": "USD", "resultat": pytest.approx(108.0)}
+    assert r.json() == {
+        "resultat": pytest.approx(108.0),
+        "erreur": None,
+        "version": "1.1.0",
+    }
 
 
 def test_route_euros_devise_inconnue():
     r = client.get("/conversion/euros-devise/100/XXX")
     assert r.status_code == 400
+
+
+def test_format_erreur_400():
+    r = client.get("/conversion/km-miles/-1")
+    assert r.json() == {
+        "resultat": None,
+        "erreur": "la distance ne peut pas être négative",
+        "version": "1.1.0",
+    }
+
+
+@pytest.mark.parametrize(
+    "url, code", [("/conversion/km-miles/abc", 422), ("/inconnue", 404)]
+)
+def test_format_erreurs_automatiques(url, code):
+    r = client.get(url)
+    assert r.status_code == code
+    assert r.json()["resultat"] is None
+    assert r.json()["erreur"]
+    assert r.json()["version"] == "1.1.0"

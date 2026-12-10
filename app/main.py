@@ -6,14 +6,14 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
+from app.erreurs import API_VERSION, installer_gestion_erreurs, reponse
 from app.outils.math import est_premier, factorielle, pgcd
 from app.outils.conversion import celsius_fahrenheit, euros_devise, km_miles
 from app.outils.texte import compter_voyelles, est_palindrome, inverser
 from app.outils.validation import code_postal, email_valide, mdp_robuste
 
-API_VERSION = "1.1.0"
-
 app = FastAPI(title="Mini API", version=API_VERSION)
+installer_gestion_erreurs(app)
 
 
 class LotRequete(BaseModel):
@@ -67,7 +67,7 @@ def _executer_operation_lot(
 # --- ROUTE COMMUNE ---
 @app.get("/sante")
 def route_sante():
-    return {"statut": "ok"}
+    return reponse("ok")
 
 
 # --- ROUTES TEXTE ---
@@ -149,7 +149,7 @@ def route_pgcd(a: int, b: int):
 @app.get("/conversion/celsius-fahrenheit/{celsius}")
 def route_celsius_fahrenheit(celsius: float):
     try:
-        return {"celsius": celsius, "fahrenheit": celsius_fahrenheit(celsius)}
+        return reponse(celsius_fahrenheit(celsius))
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
 
@@ -157,7 +157,7 @@ def route_celsius_fahrenheit(celsius: float):
 @app.get("/conversion/km-miles/{km}")
 def route_km_miles(km: float):
     try:
-        return {"km": km, "miles": km_miles(km)}
+        return reponse(km_miles(km))
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
 
@@ -165,11 +165,7 @@ def route_km_miles(km: float):
 @app.get("/conversion/euros-devise/{montant}/{devise}")
 def route_euros_devise(montant: float, devise: str):
     try:
-        return {
-            "montant": montant,
-            "devise": devise.upper(),
-            "resultat": euros_devise(montant, devise),
-        }
+        return reponse(euros_devise(montant, devise))
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
 

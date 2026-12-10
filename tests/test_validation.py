@@ -60,7 +60,7 @@ def test_code_postal_erreur_vide():
 def test_route_sante():
     r = client.get("/sante")
     assert r.status_code == 200
-    assert r.json() == {"statut": "ok"}
+    assert r.json() == {"resultat": "ok", "erreur": None, "version": "1.1.0"}
 
 
 def test_route_email_valide():
