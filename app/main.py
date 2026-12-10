@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from app.erreurs import API_VERSION, installer_gestion_erreurs, reponse
 from app.outils.math import est_premier, factorielle, pgcd
 from app.outils.conversion import celsius_fahrenheit, euros_devise, km_miles
-from app.outils.texte import compter_voyelles, est_palindrome, inverser
+from app.outils.texte import compter_mots, compter_voyelles, est_palindrome, inverser
 from app.outils.validation import code_postal, email_valide, mdp_robuste
 
 app = FastAPI(title="Mini API", version=API_VERSION)
@@ -93,6 +93,14 @@ def route_voyelles(texte: str):
         return reponse(compter_voyelles(texte))
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/texte/compter-mots/{texte}")
+def route_compter_mots(texte: str):
+    try:
+        return reponse(compter_mots(texte))
+    except ValueError as e:
+        raise HTTPException(400, detail=str(e))
 
 
 # --- ROUTES VALIDATION ---

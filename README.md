@@ -61,6 +61,7 @@ Exemples de requêtes :
 | `GET /texte/inverser/{chaine}` | `/texte/inverser/bonjour` | `{"resultat": "ruojnob", "erreur": null, "version": "1.1.0"}` |
 | `GET /texte/palindrome/{texte}` | `/texte/palindrome/kayak` | `{"resultat": true, "erreur": null, "version": "1.1.0"}` |
 | `GET /texte/voyelles/{texte}` | `/texte/voyelles/bonjour` | `{"resultat": 3, "erreur": null, "version": "1.1.0"}` |
+| `GET /texte/compter-mots/{texte}` | `/texte/compter-mots/bonjour%20le%20monde` | `{"resultat": 3, "erreur": null, "version": "1.1.0"}` |
 | `GET /math/factorielle/{n}` | `/math/factorielle/5` | `{"resultat": 120, "erreur": null, "version": "1.1.0"}` |
 | `GET /math/est-premier/{n}` | `/math/est-premier/13` | `{"resultat": true, "erreur": null, "version": "1.1.0"}` |
 | `GET /math/pgcd/{a}/{b}` | `/math/pgcd/48/18` | `{"resultat": 6, "erreur": null, "version": "1.1.0"}` |
